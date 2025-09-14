@@ -16,6 +16,7 @@ dependencies:
 
   # networking
   dio: ^5.9.0
+  http: ^1.5.0
 
   # state management
   bloc: ^9.0.0
