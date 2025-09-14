@@ -1,0 +1,23 @@
+import 'package:flutter/material.dart';
+import '../../logic/login/login_cubit.dart';
+import '../../logic/theme/theme_provider.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class ProvideMultiBloc extends StatelessWidget {
+  final Widget child;
+
+  const ProvideMultiBloc({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(providers: [
+      ChangeNotifierProvider(create: (_) => ThemeProvider()),
+      MultiBlocProvider(providers: [
+        BlocProvider(
+          create: (context) => LoginCubit(),
+        ),
+      ], child: child),
+    ]);
+  }
+}
