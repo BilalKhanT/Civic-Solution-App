@@ -29,13 +29,25 @@ class FirstLogin extends LoginState {
 
 class LoginPassword extends LoginState {}
 
-class LoginSuccess extends LoginState {}
+class LoginSuccess extends LoginState {
+  final String title;
+  final String msg;
 
-class LoginError extends LoginState {
-  final String errorMsg;
-
-  const LoginError(this.errorMsg);
+  const LoginSuccess(this.title, this.msg);
 
   @override
-  List<Object?> get props => [errorMsg];
+  List<Object?> get props => [title, msg];
+}
+
+class ForgotPassword extends LoginState {}
+
+class LoginError extends LoginState {
+  final String errorTitle;
+  final String errorMsg;
+  final bool showPass;
+
+  const LoginError(this.errorMsg, this.errorTitle, this.showPass);
+
+  @override
+  List<Object?> get props => [errorTitle, errorMsg, showPass];
 }

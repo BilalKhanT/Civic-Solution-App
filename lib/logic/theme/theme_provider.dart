@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../config/utils/color/app_colors.dart';
+import '../../config/utils/app_colors.dart';
 
 class ThemeProvider extends ChangeNotifier {
   ThemeData _themeData = lightMode;

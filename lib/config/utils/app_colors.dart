@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   AppColors._();
-  static const appColor = Color(0xFF003022);
+  static const appColor = Colors.black;
+  // static const appColor = Color(0xFF003022);
   static const successColor = Color(0xFF00C853);
   static const navColor = Color(0xFFE7FEDF);
   static const navItemColor = Color(0xFF666779);
