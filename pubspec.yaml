@@ -27,6 +27,8 @@ dependencies:
   # utils
   intl: ^0.20.2
   cupertino_icons: ^1.0.8
+  animate_do: ^4.2.0
+  toastification: ^3.0.3
 
 dev_dependencies:
   flutter_test:
@@ -37,3 +39,18 @@ dev_dependencies:
 flutter:
 
   uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/svgs/
+
+  fonts:
+    - family: PoppinsRegular
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+    - family: PoppinsMedium
+      fonts:
+        - asset: assets/fonts/Poppins-Medium.ttf
+    - family: PoppinsBold
+      fonts:
+        - asset: assets/fonts/Poppins-Bold.ttf

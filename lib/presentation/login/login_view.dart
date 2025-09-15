@@ -24,10 +24,22 @@ class LoginView extends StatelessWidget {
           if (state is FirstLogin) {
           } else if (state is LoginSuccess) {
             context.read<LoginCubit>().emitInitial();
-            AppUtils.showToast(context, state.title, state.msg, false);
+            AppUtils.showToast(
+              context,
+              colorScheme,
+              state.title,
+              state.msg,
+              false,
+            );
             // context.go(RouteNames.homeRoute);
           } else if (state is LoginError) {
-            AppUtils.showToast(context, state.errorTitle, state.errorMsg, true);
+            AppUtils.showToast(
+              context,
+              colorScheme,
+              state.errorTitle,
+              state.errorMsg,
+              true,
+            );
           } else if (state is ForgotPassword) {}
         },
         builder: (context, state) {

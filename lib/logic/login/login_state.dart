@@ -46,7 +46,7 @@ class LoginError extends LoginState {
   final String errorMsg;
   final bool showPass;
 
-  const LoginError(this.errorMsg, this.errorTitle, this.showPass);
+  const LoginError(this.errorTitle, this.errorMsg, this.showPass);
 
   @override
   List<Object?> get props => [errorTitle, errorMsg, showPass];
