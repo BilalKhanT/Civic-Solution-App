@@ -88,7 +88,7 @@ class LoginForm extends StatelessWidget {
                     SizedBox(height: screenHeight * 0.02),
                     CustomTextButton(
                       text: 'Forgot Password?',
-                      onPress: () {},
+                      onPress: () => loginCubit.sendOtp(),
                       textColor: colorScheme.secondary,
                       btnAlignment: Alignment.centerRight,
                     ),

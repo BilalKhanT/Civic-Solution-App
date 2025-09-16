@@ -40,7 +40,16 @@ class LoginView extends StatelessWidget {
               state.errorMsg,
               true,
             );
-          } else if (state is ForgotPassword) {}
+          } else if (state is ForgotPassword) {
+            AppUtils.showToast(
+              context,
+              colorScheme,
+              state.alertTitle,
+              state.alertMsg,
+              false,
+            );
+            context.push(RouteNames.forgotPasswordRoute, extra: state.data);
+          }
         },
         builder: (context, state) {
           return SingleChildScrollView(
