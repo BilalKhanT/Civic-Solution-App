@@ -8,6 +8,7 @@ class CustomFlatButton extends StatelessWidget {
   final String text;
   final Function() onPress;
   final bool isLoading;
+  final bool isDisabled;
   const CustomFlatButton({
     super.key,
     required this.btnColor,
@@ -15,16 +16,17 @@ class CustomFlatButton extends StatelessWidget {
     required this.onPress,
     required this.text,
     required this.isLoading,
+    required this.isDisabled,
   });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onPress,
+      onTap: isDisabled ? () {} : onPress,
       child: Container(
         width: screenWidth,
         decoration: BoxDecoration(
-          color: btnColor,
+          color: !isDisabled ? btnColor : Colors.grey,
           borderRadius: BorderRadius.circular(6.0),
         ),
         child: Center(
@@ -72,7 +74,7 @@ class CustomFlatButton extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: 'PoppinsMedium',
                       fontSize: screenWidth * 0.035,
-                      color: textColor,
+                      color: !isDisabled ? textColor : Colors.white,
                     ),
                   ),
           ),
