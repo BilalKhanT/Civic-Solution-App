@@ -6,6 +6,7 @@ class CustomTextField extends StatelessWidget {
   final ColorScheme colorScheme;
   final bool isDense;
   final bool isSearch;
+  final bool isInside;
   final String hintText;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
@@ -22,6 +23,7 @@ class CustomTextField extends StatelessWidget {
     required this.hintText,
     this.isDense = false,
     this.isSearch = false,
+    this.isInside = false,
     this.prefixIcon,
     this.suffixIcon,
     this.validator,
@@ -44,7 +46,7 @@ class CustomTextField extends StatelessWidget {
         borderRadius: isSearch
             ? BorderRadius.circular(25.0)
             : BorderRadius.circular(10.0),
-        border: Border.all(color: const Color(0xFFEBEBEB), width: 2),
+        border: !isInside ? Border.all(color: const Color(0xFFEBEBEB), width: 2) : null
       ),
       child: ClipRRect(
         borderRadius: isSearch

@@ -1,3 +1,4 @@
+import 'package:civic_solution_mobile/logic/login/toggle_pass_state.dart';
 import 'package:civic_solution_mobile/presentation/widgets/cstm_text_label.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -54,7 +55,7 @@ class LoginForm extends StatelessWidget {
                       labelText: 'Password',
                     ),
                     SizedBox(height: screenHeight * 0.01),
-                    BlocBuilder<PassToggleCubit, bool>(
+                    BlocBuilder<PassToggleCubit, PassToggleState>(
                       builder: (context, state) {
                         return CustomTextField(
                           colorScheme: colorScheme,
@@ -65,8 +66,9 @@ class LoginForm extends StatelessWidget {
                           suffixIcon: IconButton(
                             onPressed: () => context
                                 .read<PassToggleCubit>()
-                                .togglePasswordVisibility(!state),
-                            icon: state
+                                .togglePasswordVisibility(),
+                            icon: context
+                                .read<PassToggleCubit>().passwordToggle
                                 ? Icon(
                                     Icons.visibility_off,
                                     color: colorScheme.tertiary,
@@ -78,7 +80,8 @@ class LoginForm extends StatelessWidget {
                           ),
                           hintText: 'Enter password',
                           focusNode: loginCubit.passFocusNode,
-                          obscureText: state,
+                          obscureText: context
+                              .read<PassToggleCubit>().passwordToggle,
                           controller: loginCubit.passController,
                           editable: true,
                           validatorFunction: (value) {},
@@ -88,7 +91,7 @@ class LoginForm extends StatelessWidget {
                     SizedBox(height: screenHeight * 0.02),
                     CustomTextButton(
                       text: 'Forgot Password?',
-                      onPress: () {},
+                      onPress: () => loginCubit.sendOtp(),
                       textColor: colorScheme.secondary,
                       btnAlignment: Alignment.centerRight,
                     ),
@@ -107,14 +110,17 @@ class LoginForm extends StatelessWidget {
                 isLoading = true;
               }
               return CustomFlatButton(
+                isDisabled: false,
                 btnColor: AppColors.appColor,
                 textColor: Colors.white,
                 onPress: () async {
-                  if (formKey.currentState!.validate()) {
-                    if (isLogin) {
-                      loginCubit.login();
-                    } else {
-                      loginCubit.checkCnic();
+                  if (formKey.currentState != null) {
+                    if (formKey.currentState!.validate()) {
+                      if (isLogin) {
+                        loginCubit.login();
+                      } else {
+                        loginCubit.checkCnic();
+                      }
                     }
                   }
                 },
