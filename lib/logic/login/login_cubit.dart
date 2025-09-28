@@ -40,6 +40,7 @@ class LoginCubit extends Cubit<LoginState> {
   Future<void> checkCnic() async {
     showPasswordField = false;
     emit(LoginLoading(showPasswordField));
+    await Future.delayed(Duration(seconds: 3));
     try {
       final CnicCheckResponse response = await loginRepo.checkResidentCnic(
         CnicCheckRequest(cnicNumber: cnicController.text.trim()),
