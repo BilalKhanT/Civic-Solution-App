@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'dart:io';
 import 'package:bloc/bloc.dart';
+import 'package:civic_solution_mobile/config/local/preferences/secure_preferences.dart';
 import 'package:civic_solution_mobile/data/models/api/request/check_cnic_request.dart';
 import 'package:civic_solution_mobile/data/models/api/request/login_request.dart';
 import 'package:civic_solution_mobile/data/models/api/request/send_otp_request.dart';
@@ -111,7 +112,12 @@ class LoginCubit extends Cubit<LoginState> {
         ),
       );
       if (response.success) {
+        if (response.token != null && response.token!.isNotEmpty) {
+          await SecurePreferences.instance.setToken(response.token!);
+        }
+        await SecurePreferences.instance.setIsLoggedIn(true);
         clearControllers();
+        
         emit(
           LoginSuccess('Login Success', 'You have been successfully logged in'),
         );

@@ -6,6 +6,7 @@ import 'package:civic_solution_mobile/logic/signup/signup_state.dart';
 import 'package:bloc/bloc.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
+import '../../config/local/preferences/secure_preferences.dart';
 
 class SignupCubit extends Cubit<SignupState> {
   SignupCubit() : super(SignupInitial());
@@ -57,7 +58,10 @@ class SignupCubit extends Cubit<SignupState> {
       final response = await signupRepo.setProfile(request, cnicNumber);
 
       if (response.success) {
-        print('AHAHAHAH');
+        if (response.token != null && response.token!.isNotEmpty) {
+          await SecurePreferences.instance.setToken(response.token!);
+        }
+        await SecurePreferences.instance.setIsLoggedIn(true);
         emit(SignupSuccess(
           'Profile Setup Complete',
           response.message ?? 'Your profile has been set up successfully!',
