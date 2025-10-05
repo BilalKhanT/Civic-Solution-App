@@ -45,7 +45,7 @@ class User {
   final bool isPOC;
   final House house;
   final List<Vehicle> vehicle;
-  final String profileImg;
+  final ProfileImage profileImg;
   final String deviceID;
   final bool isFirstLogin;
   final String createdAt;
@@ -80,11 +80,12 @@ class User {
       role: json['role'] ?? '',
       isPOC: json['isPOC'] ?? false,
       house: House.fromJson(json['house'] ?? {}),
-      vehicle: (json['vehicle'] as List<dynamic>?)
+      vehicle:
+          (json['vehicle'] as List<dynamic>?)
               ?.map((v) => Vehicle.fromJson(v as Map<String, dynamic>))
               .toList() ??
           [],
-      profileImg: json['profileImg'] ?? '',
+      profileImg: ProfileImage.fromJson(json['profileImg'] ?? {}),
       deviceID: json['deviceID'] ?? '',
       isFirstLogin: json['isFirstLogin'] ?? false,
       createdAt: json['createdAt'] ?? '',
@@ -104,7 +105,7 @@ class User {
       'isPOC': isPOC,
       'house': house.toJson(),
       'vehicle': vehicle.map((v) => v.toJson()).toList(),
-      'profileImg': profileImg,
+      'profileImg': profileImg.toJson(),
       'deviceID': deviceID,
       'isFirstLogin': isFirstLogin,
       'createdAt': createdAt,
@@ -153,23 +154,14 @@ class House {
   final String type;
   final String number;
 
-  const House({
-    required this.type,
-    required this.number,
-  });
+  const House({required this.type, required this.number});
 
   factory House.fromJson(Map<String, dynamic> json) {
-    return House(
-      type: json['type'] ?? '',
-      number: json['number'] ?? '',
-    );
+    return House(type: json['type'] ?? '', number: json['number'] ?? '');
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'type': type,
-      'number': number,
-    };
+    return {'type': type, 'number': number};
   }
 }
 
@@ -177,25 +169,31 @@ class Vehicle {
   final String plateNo;
   final String type;
 
-  const Vehicle({
-    required this.plateNo,
-    required this.type,
-  });
+  const Vehicle({required this.plateNo, required this.type});
 
   factory Vehicle.fromJson(Map<String, dynamic> json) {
-    return Vehicle(
-      plateNo: json['plateNo'] ?? '',
-      type: json['type'] ?? '',
+    return Vehicle(plateNo: json['plateNo'] ?? '', type: json['type'] ?? '');
+  }
+
+  Map<String, dynamic> toJson() {
+    return {'plateNo': plateNo, 'type': type};
+  }
+}
+
+class ProfileImage {
+  final String path;
+  final String id;
+
+  const ProfileImage({required this.path, required this.id});
+
+  factory ProfileImage.fromJson(Map<String, dynamic> json) {
+    return ProfileImage(
+      path: json['imagePath'] ?? '',
+      id: json['imageId'] ?? '',
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'plateNo': plateNo,
-      'type': type,
-    };
+    return {'imagePath': path, 'imageId': id};
   }
 }
-
-
-

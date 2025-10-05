@@ -5,4 +5,8 @@ class ApiEndpoints {
   static const String sendOtp = 'send-otp';
   static const String verifyOtp = 'verify';
   static const String resetPassword = 'reset-password';
+  static const String setProfile = 'set-profile';
+  
+  // Media endpoints
+  static const String uploadImage = 'upload/image';
 }

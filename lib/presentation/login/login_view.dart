@@ -22,6 +22,14 @@ class LoginView extends StatelessWidget {
       body: BlocConsumer<LoginCubit, LoginState>(
         listener: (context, state) {
           if (state is FirstLogin) {
+            AppUtils.showToast(
+              context,
+              colorScheme,
+              state.title,
+              state.msg,
+              false,
+            );
+            context.push(RouteNames.signupRoute, extra: state.cnic);
           } else if (state is LoginSuccess) {
             context.read<LoginCubit>().emitInitial();
             AppUtils.showToast(

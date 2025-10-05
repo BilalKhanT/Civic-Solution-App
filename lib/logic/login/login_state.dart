@@ -21,11 +21,13 @@ class LoginLoading extends LoginState {
 
 class FirstLogin extends LoginState {
   final String cnic;
+  final String title;
+  final String msg;
 
-  const FirstLogin(this.cnic);
+  const FirstLogin(this.cnic, this.title, this.msg);
 
   @override
-  List<Object?> get props => [cnic];
+  List<Object?> get props => [cnic, title, cnic];
 }
 
 class LoginPassword extends LoginState {}

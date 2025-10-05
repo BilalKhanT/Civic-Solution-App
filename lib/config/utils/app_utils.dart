@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:civic_solution_mobile/config/global/app_global.dart';
 import 'package:flutter/material.dart';
 import 'package:toastification/toastification.dart';

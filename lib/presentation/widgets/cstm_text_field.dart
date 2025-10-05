@@ -6,6 +6,7 @@ class CustomTextField extends StatelessWidget {
   final ColorScheme colorScheme;
   final bool isDense;
   final bool isSearch;
+  final bool isNumber;
   final bool isInside;
   final String hintText;
   final Widget? prefixIcon;
@@ -24,6 +25,7 @@ class CustomTextField extends StatelessWidget {
     this.isDense = false,
     this.isSearch = false,
     this.isInside = false,
+    this.isNumber = false,
     this.prefixIcon,
     this.suffixIcon,
     this.validator,
@@ -53,6 +55,7 @@ class CustomTextField extends StatelessWidget {
             ? BorderRadius.circular(25.0)
             : BorderRadius.circular(10.0),
         child: TextFormField(
+          keyboardType: isNumber ? TextInputType.phone : TextInputType.text,
           onChanged: onChanged,
           obscureText: obscureText,
           readOnly: !editable,
