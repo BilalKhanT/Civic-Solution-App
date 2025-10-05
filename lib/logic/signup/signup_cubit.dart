@@ -49,7 +49,7 @@ class SignupCubit extends Cubit<SignupState> {
       log('Device ID obtained: $deviceId');
 
       final request = SetProfileRequest(
-        email: emailController.text.trim().isEmpty ? '' : emailController.text.trim(),
+        email: emailController.text.trim(),
         password: passController.text.trim(),
         phoneNumber: phoneController.text.trim(),
         deviceID: deviceId,
@@ -57,26 +57,37 @@ class SignupCubit extends Cubit<SignupState> {
 
       final response = await signupRepo.setProfile(request, cnicNumber);
 
-      if (response.success) {
-        if (response.token != null && response.token!.isNotEmpty) {
-          await SecurePreferences.instance.setToken(response.token!);
-        }
-        await SecurePreferences.instance.setIsLoggedIn(true);
-        emit(SignupSuccess(
-          'Profile Setup Complete',
-          response.message ?? 'Your profile has been set up successfully!',
-        ));
+      if (response.success &&
+          response.token != null &&
+          response.token!.isNotEmpty &&
+          response.user != null) {
+        SecurePreferences.instance.setToken(response.token!);
+        SecurePreferences.instance.setIsLoggedIn(true);
+        SecurePreferences.instance.setUserName(
+          '${response.user?.firstName ?? ''} ${response.user?.lastName ?? ''}',
+        );
+        SecurePreferences.instance.setHouse(response.user?.house.number ?? '');
+        SecurePreferences.instance.setCardDate(response.user?.createdAt ?? '');
+        emit(
+          SignupSuccess(
+            'Profile Setup Complete',
+            response.message ?? 'Your profile has been set up successfully!',
+          ),
+        );
       } else {
         String errorTitle = 'Profile Setup Failed';
-        String errorMessage = response.message ?? 'Failed to set up profile, please try again';
+        String errorMessage =
+            response.message ?? 'Failed to set up profile, please try again';
         emit(SignupError(errorTitle, errorMessage));
       }
     } catch (e) {
       log('Signup User Error: ${e.toString()}');
-      emit(SignupError(
-        'Profile Setup Error',
-        'An error occurred while setting up your profile. Please try again.',
-      ));
+      emit(
+        SignupError(
+          'Profile Setup Error',
+          'An error occurred while setting up your profile. Please try again.',
+        ),
+      );
     }
   }
 

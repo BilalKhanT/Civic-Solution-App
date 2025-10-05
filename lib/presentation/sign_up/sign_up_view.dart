@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../config/global/app_global.dart';
+import '../../config/route/route_names.dart';
 import '../../config/utils/app_colors.dart';
 import '../../config/utils/app_utils.dart';
 import '../widgets/cstm_flat_btn.dart';
@@ -52,7 +53,7 @@ class SignUpView extends StatelessWidget {
                 state.msg,
                 false,
               );
-              // context.go(RouteNames.homeRoute);
+              context.go(RouteNames.homeRoute);
             } else if (state is SignupError) {
               isLoading = false;
               AppUtils.showToast(

@@ -111,13 +111,19 @@ class LoginCubit extends Cubit<LoginState> {
           deviceId: deviceId,
         ),
       );
-      if (response.success) {
-        if (response.token != null && response.token!.isNotEmpty) {
-          await SecurePreferences.instance.setToken(response.token!);
-        }
-        await SecurePreferences.instance.setIsLoggedIn(true);
+      if (response.success &&
+          response.token != null &&
+          response.token!.isNotEmpty &&
+          response.user != null) {
+        await SecurePreferences.instance.setToken(response.token!);
+        SecurePreferences.instance.setIsLoggedIn(true);
+        SecurePreferences.instance.setUserName(
+          '${response.user?.firstName ?? ''} ${response.user?.lastName ?? ''}',
+        );
+        SecurePreferences.instance.setHouse(response.user?.house.number ?? '');
+        SecurePreferences.instance.setCardDate(response.user?.createdAt ?? '');
+        SecurePreferences.instance.setRole(response.user?.role ?? '');
         clearControllers();
-        
         emit(
           LoginSuccess('Login Success', 'You have been successfully logged in'),
         );

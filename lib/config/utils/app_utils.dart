@@ -1,9 +1,8 @@
-import 'dart:developer';
-
 import 'package:civic_solution_mobile/config/global/app_global.dart';
 import 'package:flutter/material.dart';
 import 'package:toastification/toastification.dart';
 import 'app_colors.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 abstract class AppUtils {
   static showToast(
@@ -83,5 +82,10 @@ abstract class AppUtils {
       pauseOnHover: true,
       dragToClose: true,
     );
+  }
+
+  static String formatDate(String dateString) {
+    final DateTime date = DateTime.parse(dateString);
+    return DateFormat('d MMMM, yyyy').format(date);
   }
 }
