@@ -31,6 +31,7 @@ class LoginForm extends StatelessWidget {
           ),
           SizedBox(height: screenHeight * 0.01),
           CustomTextField(
+            isNumber: true,
             colorScheme: colorScheme,
             prefixIcon: Icon(Icons.credit_card, color: colorScheme.tertiary),
             hintText: 'Enter phone number',

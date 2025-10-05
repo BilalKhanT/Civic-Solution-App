@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 import 'package:bloc/bloc.dart';
 import 'package:civic_solution_mobile/data/models/api/request/check_cnic_request.dart';
 import 'package:civic_solution_mobile/data/models/api/request/login_request.dart';
@@ -9,6 +10,7 @@ import 'package:civic_solution_mobile/data/models/ui/forgot_pass_data.dart';
 import 'package:civic_solution_mobile/data/repositories/forgot_password/forgot_pass_repo.dart';
 import 'package:civic_solution_mobile/data/repositories/login/login_repo.dart';
 import 'package:civic_solution_mobile/logic/login/login_state.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import '../../data/models/api/response/send_otp_response.dart';
 
@@ -17,6 +19,7 @@ class LoginCubit extends Cubit<LoginState> {
 
   final LoginRepository loginRepo = LoginRepository();
   final ForgotPasswordRepository forgotPassRepo = ForgotPasswordRepository();
+  final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
 
   final cnicController = TextEditingController();
   final passController = TextEditingController();
@@ -37,6 +40,23 @@ class LoginCubit extends Cubit<LoginState> {
     emit(LoginPassword());
   }
 
+  Future<String> getDeviceId() async {
+    try {
+      if (Platform.isAndroid) {
+        final androidInfo = await deviceInfo.androidInfo;
+        return androidInfo.id;
+      } else if (Platform.isIOS) {
+        final iosInfo = await deviceInfo.iosInfo;
+        return iosInfo.identifierForVendor ?? 'unknown-ios-device';
+      } else {
+        return 'unknown-device-id';
+      }
+    } catch (e) {
+      log('Error getting device ID: ${e.toString()}');
+      return 'fallback-device-id';
+    }
+  }
+
   Future<void> checkCnic() async {
     showPasswordField = false;
     emit(LoginLoading(showPasswordField));
@@ -46,7 +66,13 @@ class LoginCubit extends Cubit<LoginState> {
       );
       if (response.success && response.isProfileComplete != null) {
         if (!response.isProfileComplete!) {
-          emit(FirstLogin(cnicController.text.trim()));
+          emit(
+            FirstLogin(
+              cnicController.text.trim(),
+              'Setup Profile',
+              'Please setup your profile and password, this is a one time step',
+            ),
+          );
           clearControllers();
         } else {
           emit(LoginPassword());
@@ -76,11 +102,12 @@ class LoginCubit extends Cubit<LoginState> {
     showPasswordField = true;
     emit(LoginLoading(showPasswordField));
     try {
+      final deviceId = await getDeviceId();
       final LoginResponse response = await loginRepo.loginResident(
         LoginRequest(
           cnicNumber: cnicController.text.trim(),
           password: passController.text.trim(),
-          deviceId: '12345',
+          deviceId: deviceId,
         ),
       );
       if (response.success) {
