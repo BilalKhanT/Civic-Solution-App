@@ -3,12 +3,17 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
   static const appColor = Colors.black;
-  // static const appColor = Color(0xFF003022);
   static const successColor = Color(0xFF00C853);
   static const navColor = Color(0xFFE7FEDF);
   static const navItemColor = Color(0xFF666779);
   static const errorColor = Color(0xFFEA5455);
   static const borderColor = Color(0xFFEBEBEB);
+  static const cardColorPrimary = Color(0xFFFFBE59);
+  static const cardColorPrimarySub = Color(0xFFFFCC85);
+  static const cardColorSecondary = Color(0xFFA9CCFF);
+  static const cardColorSecondarySub = Color(0xFFC0DAFD);
+  static const cardColorTertiary = Color(0xFFFDA0FF);
+  static const cardColorTertiarySub = Color(0xFFD985DA);
 }
 
 ThemeData lightMode = ThemeData(
@@ -33,6 +38,6 @@ ThemeData darkMode = ThemeData(
     secondary: Colors.white54,
     tertiary: Colors.black,
     outline: Colors.white54,
-    shadow: AppColors.appColor.withOpacity(0.4),
+    shadow: const Color(0xFFEBEBEB),
   ),
 );

@@ -1,3 +1,4 @@
+import 'package:civic_solution_mobile/config/local/preferences/secure_preferences.dart';
 import 'package:civic_solution_mobile/config/route/route_names.dart';
 import 'package:civic_solution_mobile/data/models/ui/forgot_pass_data.dart';
 import 'package:civic_solution_mobile/presentation/camera/camera_view.dart';
@@ -7,26 +8,31 @@ import 'package:civic_solution_mobile/presentation/sign_up/sign_up_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../presentation/home/home_view.dart';
+import '../../presentation/widgets/cstm_nav_bar.dart';
+
 final navigatorKey = GlobalKey<NavigatorState>();
 final _shellHomeNavigatorKey = GlobalKey<NavigatorState>();
 
 final router = GoRouter(
   navigatorKey: navigatorKey,
   routes: [
-    // StatefulShellRoute.indexedStack(
-    //     builder: (context, state, navigationShell) =>
-    //         NavBar(navigationShell: navigationShell),
-    //     branches: [
-    //       StatefulShellBranch(
-    //           navigatorKey: _shellHomeNavigatorKey,
-    //           routes: <RouteBase>[
-    //             GoRoute(
-    //               path: RouteNames.homeRoute,
-    //               pageBuilder: (context, state) =>
-    //               const MaterialPage(child: HomeView()),
-    //             ),
-    //           ]),
-    //     ]),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) =>
+          NavBar(navigationShell: navigationShell),
+      branches: [
+        StatefulShellBranch(
+          navigatorKey: _shellHomeNavigatorKey,
+          routes: <RouteBase>[
+            GoRoute(
+              path: RouteNames.homeRoute,
+              pageBuilder: (context, state) =>
+                  const MaterialPage(child: HomeView()),
+            ),
+          ],
+        ),
+      ],
+    ),
     GoRoute(
       parentNavigatorKey: navigatorKey,
       path: RouteNames.loginRoute,
@@ -58,5 +64,7 @@ final router = GoRouter(
       },
     ),
   ],
-  initialLocation: RouteNames.loginRoute,
+  initialLocation: SecurePreferences.instance.isLoggedInCached
+      ? RouteNames.homeRoute
+      : RouteNames.loginRoute,
 );

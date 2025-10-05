@@ -82,8 +82,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
             ),
           );
         }
-      }
-      catch (e) {
+      } catch (e) {
         log('Forgot Password Verify OTP Error: ${e.toString()}');
         emit(
           ForgotPasswordError(
@@ -91,44 +90,54 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
             'Something went wrong, please try again',
           ),
         );
-       }
-     }
-   }
+      }
+    }
+  }
 
-   Future<void> resetPassword(String cnic, String reqId) async {
-     emit(ForgotPasswordLoading());
-     try {
-       ResetPasswordResponse response = await forgotPassRepo.resetResidentPassword(
-         ResetPasswordRequest(
-           cnicNumber: cnic,
-           newPassword: passController.text.trim(),
-           requestId: reqId,
-         ),
-       );
-       if (response.success) {
-         emit(
-           ForgotPasswordSuccess(
-             'Password Reset Successfully',
-             response.message ?? 'Your password has been reset successfully',
-             true,
-           ),
-         );
-       } else {
-         emit(
-           ForgotPasswordError(
-             'Password Reset Failed',
-             response.message ?? 'Failed to reset password, please try again',
-           ),
-         );
-       }
-     } catch (e) {
-       log('Forgot Password Reset Password Error: ${e.toString()}');
-       emit(
-         ForgotPasswordError(
-           'Password Reset Failed',
-           'Something went wrong, please try again',
-         ),
-       );
-     }
-   }
+  Future<void> resetPassword(String cnic, String reqId) async {
+    emit(ForgotPasswordLoading());
+    try {
+      ResetPasswordResponse response = await forgotPassRepo
+          .resetResidentPassword(
+            ResetPasswordRequest(
+              cnicNumber: cnic,
+              newPassword: passController.text.trim(),
+              requestId: reqId,
+            ),
+          );
+      if (response.success) {
+        emit(
+          ForgotPasswordSuccess(
+            'Password Reset Successfully',
+            response.message ?? 'Your password has been reset successfully',
+            true,
+          ),
+        );
+      } else {
+        emit(
+          ForgotPasswordError(
+            'Password Reset Failed',
+            response.message ?? 'Failed to reset password, please try again',
+          ),
+        );
+      }
+    } catch (e) {
+      log('Forgot Password Reset Password Error: ${e.toString()}');
+      emit(
+        ForgotPasswordError(
+          'Password Reset Failed',
+          'Something went wrong, please try again',
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<void> close() {
+    passController.dispose();
+    confirmPassController.dispose();
+    passNode.dispose();
+    confirmPassNode.dispose();
+    return super.close();
+  }
 }
