@@ -39,7 +39,7 @@ class LoginView extends StatelessWidget {
               state.msg,
               false,
             );
-            // context.go(RouteNames.homeRoute);
+            context.go(RouteNames.homeRoute);
           } else if (state is LoginError) {
             AppUtils.showToast(
               context,
@@ -64,7 +64,7 @@ class LoginView extends StatelessWidget {
             child: SafeArea(
               child: Column(
                 children: <Widget>[
-                  AppCard(appLogo: 'appLogo'),
+                  const AppCard(),
                   SizedBox(height: screenHeight * 0.025),
                   WelcomeText(colorScheme: colorScheme),
                   SizedBox(height: screenHeight * 0.035),
