@@ -1,3 +1,4 @@
+import 'package:civic_solution_mobile/config/local/preferences/secure_preferences.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'config/bloc_provider/multi_bloc_provider.dart';
@@ -12,7 +13,7 @@ void main() async {
 }
 
 Future<void> initializeApp() async {
-  // await sharedPrefs.init();
+  await SecurePreferences.init();
 }
 
 class MyApp extends StatelessWidget {
