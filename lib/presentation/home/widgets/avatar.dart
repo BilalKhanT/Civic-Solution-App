@@ -18,8 +18,8 @@ class Avatar extends StatelessWidget {
         padding: EdgeInsets.all(screenWidth * 0.015),
         child: Image.asset(
           path,
-          width: screenWidth * 0.07,
-          height: screenWidth * 0.07,
+          width: screenWidth * 0.06,
+          height: screenWidth * 0.06,
         ),
       ),
     );

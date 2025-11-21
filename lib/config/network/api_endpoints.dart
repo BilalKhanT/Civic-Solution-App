@@ -9,4 +9,7 @@ class ApiEndpoints {
   
   // Media endpoints
   static const String uploadImage = 'upload/image';
+
+  // Visitor endpoints
+  static const String visitor = '/';
 }

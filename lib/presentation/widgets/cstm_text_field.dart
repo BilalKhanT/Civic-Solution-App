@@ -48,7 +48,9 @@ class CustomTextField extends StatelessWidget {
         borderRadius: isSearch
             ? BorderRadius.circular(25.0)
             : BorderRadius.circular(10.0),
-        border: !isInside ? Border.all(color: const Color(0xFFEBEBEB), width: 2) : null
+        border: !isInside
+            ? Border.all(color: colorScheme.shadow, width: 2)
+            : null,
       ),
       child: ClipRRect(
         borderRadius: isSearch

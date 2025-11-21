@@ -7,7 +7,6 @@ class AppColors {
   static const navColor = Color(0xFFE7FEDF);
   static const navItemColor = Color(0xFF666779);
   static const errorColor = Color(0xFFEA5455);
-  static const borderColor = Color(0xFFEBEBEB);
   static const cardColorPrimary = Color(0xFFFFBE59);
   static const cardColorPrimarySub = Color(0xFFFFCC85);
   static const cardColorSecondary = Color(0xFFA9CCFF);

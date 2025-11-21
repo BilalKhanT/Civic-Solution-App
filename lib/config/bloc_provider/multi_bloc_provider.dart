@@ -1,4 +1,5 @@
 import 'package:civic_solution_mobile/logic/camera/camera_cubit.dart';
+import 'package:civic_solution_mobile/logic/visitor/visitor_cubit.dart';
 import 'package:flutter/material.dart';
 import '../../logic/login/login_cubit.dart';
 import '../../logic/theme/theme_provider.dart';
@@ -20,6 +21,9 @@ class ProvideMultiBloc extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => CameraCubit(),
+        ),
+        BlocProvider(
+          create: (context) => VisitorCubit(),
         ),
       ], child: child),
     ]);

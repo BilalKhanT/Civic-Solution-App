@@ -5,9 +5,9 @@ import 'package:civic_solution_mobile/presentation/camera/camera_view.dart';
 import 'package:civic_solution_mobile/presentation/forgot_password/forgot_pass_view.dart';
 import 'package:civic_solution_mobile/presentation/login/login_view.dart';
 import 'package:civic_solution_mobile/presentation/sign_up/sign_up_view.dart';
+import 'package:civic_solution_mobile/presentation/visitor/visitor_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../presentation/home/home_view.dart';
 import '../../presentation/widgets/cstm_nav_bar.dart';
 
@@ -61,6 +61,13 @@ final router = GoRouter(
       builder: (context, state) {
         final data = state.extra as String;
         return SignUpView(cnic: data);
+      },
+    ),
+    GoRoute(
+      parentNavigatorKey: navigatorKey,
+      path: RouteNames.visitorRoute,
+      builder: (context, state) {
+        return const VisitorView();
       },
     ),
   ],

@@ -4,4 +4,5 @@ class RouteNames {
   static const String forgotPasswordRoute = '/forgotPassword';
   static const String cameraRoute = '/cameraRoute';
   static const String signupRoute = '/signupRoute';
+  static const String visitorRoute = '/visitorRoute';
 }

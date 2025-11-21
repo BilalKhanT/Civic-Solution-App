@@ -37,6 +37,7 @@ class SecurePreferences {
   static const String keyHouse = 'house';
   static const String keyCardDate = 'card-date';
   static const String keyRole = 'role';
+  static const String keyUserId = 'user-id';
 
   void setIsLoggedIn(bool value) {
     isLoggedInCached = value;
@@ -55,6 +56,14 @@ class SecurePreferences {
 
   Future<String?> getToken() async {
     return storage.read(key: keyToken);
+  }
+
+  Future<void> setUserId(String id) async {
+    await storage.write(key: keyUserId, value: id);
+  }
+
+  Future<String?> getUserId() async {
+    return storage.read(key: keyUserId);
   }
 
   void setUserName(String name) {
@@ -105,5 +114,6 @@ class SecurePreferences {
     await (storage.delete(key: keyCardDate));
     await (storage.delete(key: keyRole));
     await storage.delete(key: keyToken);
+    await (storage.delete(key: keyUserId));
   }
 }

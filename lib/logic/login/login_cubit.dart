@@ -115,7 +115,8 @@ class LoginCubit extends Cubit<LoginState> {
           response.token != null &&
           response.token!.isNotEmpty &&
           response.user != null) {
-        await SecurePreferences.instance.setToken(response.token!);
+        await SecurePreferences.instance.setToken(response.token ?? '');
+        await SecurePreferences.instance.setUserId(response.user?.id ?? '');
         SecurePreferences.instance.setIsLoggedIn(true);
         SecurePreferences.instance.setUserName(
           '${response.user?.firstName ?? ''} ${response.user?.lastName ?? ''}',
