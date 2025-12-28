@@ -67,8 +67,6 @@ class SignupCubit extends Cubit<SignupState> {
         SecurePreferences.instance.setUserName(
           '${response.user?.firstName ?? ''} ${response.user?.lastName ?? ''}',
         );
-        SecurePreferences.instance.setHouse(response.user?.house.number ?? '');
-        SecurePreferences.instance.setCardDate(response.user?.createdAt ?? '');
         emit(
           SignupSuccess(
             'Profile Setup Complete',

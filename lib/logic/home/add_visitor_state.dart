@@ -1,4 +1,4 @@
-import 'package:civic_solution_mobile/data/models/api/response/create_visitor_response.dart';
+import 'package:civic_solution_mobile/data/models/ui/visitor_ui_model.dart';
 import 'package:equatable/equatable.dart';
 
 abstract class AddVisitorState extends Equatable {
@@ -12,10 +12,12 @@ class AddVisitorInitial extends AddVisitorState {}
 
 class AddVisitorLoading extends AddVisitorState {}
 
+class AddVisitorForm extends AddVisitorState {}
+
 class AddVisitorSuccess extends AddVisitorState {
   final String title;
   final String msg;
-  final Visitor visitor;
+  final VisitorUiModel visitor;
 
   const AddVisitorSuccess(this.title, this.msg, this.visitor);
 

@@ -60,7 +60,7 @@ class ResidentCard extends StatelessWidget {
                   SizedBox(height: screenHeight * 0.01),
                   Container(
                     decoration: BoxDecoration(
-                      color: AppColors.cardColorPrimary,
+                      color: AppColors.appColor,
                       borderRadius: BorderRadius.circular(10.0),
                     ),
                     child: Padding(

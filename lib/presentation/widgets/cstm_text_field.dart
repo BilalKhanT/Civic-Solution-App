@@ -41,55 +41,56 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: isDense ? screenHeight * 0.05 : screenHeight * 0.055,
-      decoration: BoxDecoration(
-        color: isDense ? colorScheme.primaryContainer : colorScheme.surface,
-        borderRadius: isSearch
-            ? BorderRadius.circular(25.0)
-            : BorderRadius.circular(10.0),
-        border: !isInside
-            ? Border.all(color: colorScheme.shadow, width: 2)
-            : null,
+    return TextFormField(
+      keyboardType: isNumber ? TextInputType.phone : TextInputType.text,
+      onChanged: onChanged,
+      obscureText: obscureText,
+      readOnly: !editable,
+      controller: controller,
+      validator: validatorFunction,
+      focusNode: focusNode,
+      cursorColor: AppColors.appColor,
+      textAlignVertical: TextAlignVertical.center,
+      style: TextStyle(
+        fontFamily: 'InterRegular',
+        color: colorScheme.primary,
+        fontSize: screenWidth * 0.035,
       ),
-      child: ClipRRect(
-        borderRadius: isSearch
-            ? BorderRadius.circular(25.0)
-            : BorderRadius.circular(10.0),
-        child: TextFormField(
-          keyboardType: isNumber ? TextInputType.phone : TextInputType.text,
-          onChanged: onChanged,
-          obscureText: obscureText,
-          readOnly: !editable,
-          controller: controller,
-          validator: validatorFunction,
-          focusNode: focusNode,
-          cursorColor: AppColors.appColor,
-          textAlignVertical: TextAlignVertical.center,
-          style: TextStyle(
-            fontFamily: 'PoppinsRegular',
-            color: colorScheme.primary,
-            fontSize: screenWidth * 0.035,
-          ),
-          decoration: InputDecoration(
-            isDense: true,
-            prefixIcon: prefixIcon,
-            suffixIcon: suffixIcon,
-            fillColor: isDense
-                ? colorScheme.primaryContainer
-                : colorScheme.surface,
-            filled: true,
-            hintStyle: TextStyle(
-              fontFamily: 'PoppinsRegular',
-              fontWeight: FontWeight.w400,
-              color: colorScheme.secondary,
-              fontSize: screenWidth * 0.03,
-            ),
-            hintText: hintText,
-            border: InputBorder.none,
-            contentPadding: EdgeInsets.only(left: screenWidth * 0.05),
-            alignLabelWithHint: true,
-          ),
+      decoration: InputDecoration(
+        isDense: true,
+        prefixIcon: prefixIcon,
+        suffixIcon: suffixIcon,
+        fillColor: isDense
+            ? colorScheme.primaryContainer
+            : colorScheme.surface,
+        filled: true,
+        hintStyle: TextStyle(
+          fontFamily: 'InterRegular',
+          color: colorScheme.secondary,
+          fontSize: screenWidth * 0.035,
+        ),
+        hintText: hintText,
+        contentPadding: EdgeInsets.only(left: screenWidth * 0.05),
+        alignLabelWithHint: true,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10.0),
+          borderSide: BorderSide(color: colorScheme.shadow, width: 1),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10.0),
+          borderSide: BorderSide(color: colorScheme.shadow, width: 1),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10.0),
+          borderSide: BorderSide(color: colorScheme.shadow, width: 1),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10.0),
+          borderSide: const BorderSide(color: AppColors.errorColor, width: 1),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10.0),
+          borderSide: const BorderSide(color: AppColors.errorColor, width: 1),
         ),
       ),
     );

@@ -88,4 +88,30 @@ abstract class AppUtils {
     final DateTime date = DateTime.parse(dateString);
     return DateFormat('d MMMM, yyyy').format(date);
   }
+
+  static String getCurrentDate() {
+    final now = DateTime.now();
+    final day = now.day;
+    final month = DateFormat('MMMM').format(now);
+    final year = now.year;
+
+    String getDaySuffix(int day) {
+      if (day >= 11 && day <= 13) {
+        return 'th';
+      }
+      switch (day % 10) {
+        case 1:
+          return 'st';
+        case 2:
+          return 'nd';
+        case 3:
+          return 'rd';
+        default:
+          return 'th';
+      }
+    }
+
+    final suffix = getDaySuffix(day);
+    return '$day$suffix $month $year';
+  }
 }
