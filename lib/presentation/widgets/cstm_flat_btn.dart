@@ -27,7 +27,7 @@ class CustomFlatButton extends StatelessWidget {
         width: screenWidth,
         decoration: BoxDecoration(
           color: !isDisabled ? btnColor : Colors.grey,
-          borderRadius: BorderRadius.circular(6.0),
+          borderRadius: BorderRadius.circular(14.0),
         ),
         child: Center(
           child: Padding(
@@ -49,7 +49,7 @@ class CustomFlatButton extends StatelessWidget {
                           child: Text(
                             'Processing',
                             style: TextStyle(
-                              fontFamily: 'PoppinsMedium',
+                              fontFamily: 'InterSemiBold',
                               fontSize: screenWidth * 0.035,
                               color: textColor,
                             ),
@@ -72,7 +72,7 @@ class CustomFlatButton extends StatelessWidget {
                 : Text(
                     text,
                     style: TextStyle(
-                      fontFamily: 'PoppinsMedium',
+                      fontFamily: 'InterSemiBold',
                       fontSize: screenWidth * 0.035,
                       color: !isDisabled ? textColor : Colors.white,
                     ),

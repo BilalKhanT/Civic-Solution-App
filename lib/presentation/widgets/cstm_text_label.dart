@@ -19,9 +19,9 @@ class CustomTextLabel extends StatelessWidget {
       child: Text(
         labelText,
         style: TextStyle(
-          fontFamily: 'PoppinsRegular',
+          fontFamily: 'InterMedium',
           color: colorScheme.primary,
-          fontSize: screenWidth * 0.032,
+          fontSize: screenWidth * 0.035,
         ),
       ),
     );

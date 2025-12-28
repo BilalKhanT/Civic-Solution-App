@@ -61,13 +61,12 @@ class SignupCubit extends Cubit<SignupState> {
           response.token != null &&
           response.token!.isNotEmpty &&
           response.user != null) {
-        SecurePreferences.instance.setToken(response.token!);
+        await SecurePreferences.instance.setToken(response.token ?? '');
+        await SecurePreferences.instance.setUserId(response.user?.id ?? '');
         SecurePreferences.instance.setIsLoggedIn(true);
         SecurePreferences.instance.setUserName(
           '${response.user?.firstName ?? ''} ${response.user?.lastName ?? ''}',
         );
-        SecurePreferences.instance.setHouse(response.user?.house.number ?? '');
-        SecurePreferences.instance.setCardDate(response.user?.createdAt ?? '');
         emit(
           SignupSuccess(
             'Profile Setup Complete',
@@ -85,7 +84,7 @@ class SignupCubit extends Cubit<SignupState> {
       emit(
         SignupError(
           'Profile Setup Error',
-          'An error occurred while setting up your profile. Please try again.',
+          'An error occurred while setting up your profile, please try again.',
         ),
       );
     }

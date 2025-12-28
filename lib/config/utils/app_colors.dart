@@ -4,28 +4,39 @@ class AppColors {
   AppColors._();
   static const appColor = Colors.black;
   static const successColor = Color(0xFF00C853);
-  static const navColor = Color(0xFFE7FEDF);
-  static const navItemColor = Color(0xFF666779);
   static const errorColor = Color(0xFFEA5455);
-  static const borderColor = Color(0xFFEBEBEB);
-  static const cardColorPrimary = Color(0xFFFFBE59);
-  static const cardColorPrimarySub = Color(0xFFFFCC85);
-  static const cardColorSecondary = Color(0xFFA9CCFF);
-  static const cardColorSecondarySub = Color(0xFFC0DAFD);
-  static const cardColorTertiary = Color(0xFFFDA0FF);
-  static const cardColorTertiarySub = Color(0xFFD985DA);
+  static const cardStackColor = Color(0xFFFEFFFC);
+  static const categoryCardColor = Color(0xFFB8C1E0);
+  static const sendContainerColor = Color(0xFFFDFDFD);
+  static const visitorCardGreyColor = Color(0xFF655F53);
+  static const visitorCardSendBorderColor = Color(0xFF1B1B1B);
+  static const orangeColor = Color(0xFFFFD7A6);
+  static const blueColor = Color(0xFFC2F0FF);
+  static const pinkColor = Color(0xFFFFAEAD);
+  static const darkPinkColor = Color(0xFFFFC6FF);
+  static const yellowColor = Color(0xFFFDFFB6);
+  static const darkBlueColor = Color(0xFFA0C4FF);
+  static const purpleColor = Color(0xFFBFB3FF);
+  static const greenColor = Color(0xFFCBFFBF);
+  static const greyColor = Color(0xFFEAEAEA);
+  static const greenDisabledColor = Color(0xFFD5FCD6);
+  static const pinkDisabledColor = Color(0xFFFFC1CC);
 }
 
 ThemeData lightMode = ThemeData(
   brightness: Brightness.light,
   colorScheme: ColorScheme.light(
-    surface: Color(0xFFF4F6F6), //screen bg
-    primaryContainer: Color(0xFFFFFFFF), //screen fg
-    primary: Colors.black, //text primary
-    secondary: Colors.grey.shade700, //text secondary
+    surface: const Color(0xFFEAEAEA), //screen bg
+    secondaryContainer: const Color(0xFF222E44), // service pill
+    surfaceContainer: const Color(0xFFFEFFFC),
+    primaryContainer: const Color(0xFFFFFFFF), //screen fg
+    primary: const Color(0xFF1B1B1B), //text primary
+    secondary: const Color(0xFF595959), //text secondary
     tertiary: Colors.grey.shade500, //text-field icons
-    outline: Colors.grey.shade100, //dividers
-    shadow: const Color(0xFFEBEBEB),
+    outline: const Color(0xFFE5E5EA), //dividers-borders
+    shadow: const Color(0xFFEBEBEB), // bg shadow
+    scrim: const Color(0xFFFEFFFC), // light-mode white
+    surfaceTint: const Color(0xFFEAEAEA), // more-nav active-indicator
   ),
 );
 

@@ -4,19 +4,25 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 class SecurePreferences {
   bool isLoggedInCached = false;
   String userNameCached = '';
-  String houseCached = '';
-  String cardDateCached = '';
-  String roleCached = '';
+  String homeNumberCached = '';
+  String homeCodeCached = '';
+  String societyCached = '';
+  String streetCached = '';
 
   static Future<void> init() async {
     final instance = SecurePreferences.instance;
     final isLoggedInStr = await instance.storage.read(key: keyIsLoggedIn);
     instance.isLoggedInCached = (isLoggedInStr?.toLowerCase() == 'true');
     instance.userNameCached =
-        await instance.storage.read(key: keyUserName) ?? '';
-    instance.houseCached = await instance.storage.read(key: keyHouse) ?? '';
-    instance.cardDateCached = await instance.storage.read(key: keyCardDate) ?? '2025-10-05T03:25:39.897z';
-    instance.roleCached = await instance.storage.read(key: keyRole) ?? '';
+        await instance.storage.read(key: keyUserName) ?? 'Bilal Khan';
+    instance.homeNumberCached =
+        await instance.storage.read(key: keyHomeNumber) ?? '702';
+    instance.homeCodeCached =
+        await instance.storage.read(key: keyHomeCode) ?? 'IH';
+    instance.societyCached =
+        await instance.storage.read(key: keySociety) ??
+        'The Falcon Malir, Karachi';
+    instance.streetCached = await instance.storage.read(key: keyStreet) ?? '15';
   }
 
   SecurePreferences._internal()
@@ -34,9 +40,11 @@ class SecurePreferences {
   static const String keyIsLoggedIn = 'is_logged_in';
   static const String keyToken = 'auth_token';
   static const String keyUserName = 'user_name';
-  static const String keyHouse = 'house';
-  static const String keyCardDate = 'card-date';
-  static const String keyRole = 'role';
+  static const String keyHomeNumber = 'home_number';
+  static const String keySociety = 'society';
+  static const String keyStreet = 'street';
+  static const String keyHomeCode = 'home_code';
+  static const String keyUserId = 'user_id';
 
   void setIsLoggedIn(bool value) {
     isLoggedInCached = value;
@@ -57,6 +65,14 @@ class SecurePreferences {
     return storage.read(key: keyToken);
   }
 
+  Future<void> setUserId(String id) async {
+    await storage.write(key: keyUserId, value: id);
+  }
+
+  Future<String?> getUserId() async {
+    return storage.read(key: keyUserId);
+  }
+
   void setUserName(String name) {
     userNameCached = name;
     unawaited(storage.write(key: keyUserName, value: name));
@@ -66,44 +82,54 @@ class SecurePreferences {
     return userNameCached;
   }
 
-  void setHouse(String house) {
-    houseCached = house;
-    unawaited(storage.write(key: keyHouse, value: house));
+  void setHomeNumber(String number) {
+    homeNumberCached = number;
+    unawaited(storage.write(key: keyHomeNumber, value: number));
   }
 
-  String getHouse() {
-    return houseCached;
+  String getHomeNumber() {
+    return homeNumberCached;
   }
 
-  void setCardDate(String date) {
-    cardDateCached = date;
-    unawaited(storage.write(key: keyCardDate, value: date));
+  void setHomeCode(String code) {
+    homeCodeCached = code;
+    unawaited(storage.write(key: keyHomeCode, value: code));
   }
 
-  String getCardDate() {
-    return cardDateCached;
+  String getHomeCode() {
+    return homeCodeCached;
   }
 
-  void setRole(String role) {
-    roleCached = role;
-    unawaited(storage.write(key: keyRole, value: role));
+  void setSociety(String society) {
+    societyCached = society;
+    unawaited(storage.write(key: keySociety, value: society));
   }
 
-  String getRole() {
-    return roleCached;
+  String getSociety() {
+    return societyCached;
+  }
+
+  void setStreet(String street) {
+    streetCached = street;
+    unawaited(storage.write(key: keyStreet, value: street));
+  }
+
+  String getStreet() {
+    return streetCached;
   }
 
   Future<void> clearPreferences() async {
     isLoggedInCached = false;
     userNameCached = '';
-    houseCached = '';
-    cardDateCached = '';
-    roleCached = '';
+    homeNumberCached = '';
+    homeCodeCached = '';
+    societyCached = '';
     await (storage.delete(key: keyIsLoggedIn));
     await (storage.delete(key: keyUserName));
-    await (storage.delete(key: keyHouse));
-    await (storage.delete(key: keyCardDate));
-    await (storage.delete(key: keyRole));
+    await (storage.delete(key: keyHomeNumber));
+    await (storage.delete(key: keyHomeCode));
+    await (storage.delete(key: keySociety));
     await storage.delete(key: keyToken);
+    await (storage.delete(key: keyUserId));
   }
 }

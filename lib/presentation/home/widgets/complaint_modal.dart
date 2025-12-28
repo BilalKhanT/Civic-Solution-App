@@ -1,0 +1,184 @@
+import 'package:civic_solution_mobile/logic/complaint/add_complaint_cubit.dart';
+import 'package:civic_solution_mobile/logic/complaint/add_complaint_state.dart';
+import 'package:civic_solution_mobile/presentation/home/widgets/complaint_category_grid.dart';
+import 'package:civic_solution_mobile/presentation/home/widgets/complaint_form.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../config/global/app_global.dart';
+import '../../../config/utils/app_utils.dart';
+
+class ComplaintModal extends StatelessWidget {
+  final ColorScheme colorScheme;
+  const ComplaintModal({super.key, required this.colorScheme});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => AddComplaintCubit(),
+      child: BlocConsumer<AddComplaintCubit, AddComplaintState>(
+        listener: (context, state) {
+          if (state is AddComplaintError) {
+            AppUtils.showToast(
+              context,
+              colorScheme,
+              state.errorTitle,
+              state.errorMsg,
+              true,
+            );
+          }
+        },
+        builder: (context, state) {
+          final cubit = context.read<AddComplaintCubit>();
+          if (state is AddComplaintInitial) {
+            return Container(
+              width: double.infinity,
+              height: screenHeight * 0.87,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(25),
+                  topRight: Radius.circular(25),
+                ),
+                color: colorScheme.scrim,
+              ),
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: screenWidth * 0.03,
+                  right: screenWidth * 0.03,
+                  top: screenHeight * 0.01,
+                  bottom: screenHeight * 0.035,
+                ),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: <Widget>[
+                          Container(
+                            width: screenWidth * 0.13,
+                            height: screenHeight * 0.005,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(25),
+                              color: colorScheme.primary,
+                            ),
+                          ),
+                          SizedBox(height: screenHeight * 0.03),
+                          Text(
+                            'What\'s your complaint about?',
+                            style: TextStyle(
+                              fontFamily: 'InterSemiBold',
+                              color: colorScheme.primary,
+                              fontSize: screenWidth * 0.05,
+                            ),
+                          ),
+                          SizedBox(height: screenHeight * 0.005),
+                          Text(
+                            'Choose a category to continue.',
+                            style: TextStyle(
+                              fontFamily: 'InterRegular',
+                              color: colorScheme.primary,
+                              fontSize: screenWidth * 0.035,
+                            ),
+                          ),
+                          SizedBox(height: screenHeight * 0.03),
+                          ComplaintCategoryGrid(
+                            colorScheme: colorScheme,
+                            cubit: cubit,
+                          ),
+                        ],
+                      ),
+                    ),
+                    LinearProgressIndicator(
+                      color: colorScheme.primary,
+                      value: 0.33,
+                      backgroundColor: colorScheme.scrim,
+                    ),
+                  ],
+                ),
+              ),
+            );
+          } else {
+            bool isLoading = false;
+            if (state is AddComplaintLoading) {
+              isLoading = true;
+            }
+            return Container(
+              width: double.infinity,
+              height: screenHeight * 0.87,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(25),
+                  topRight: Radius.circular(25),
+                ),
+                color: colorScheme.scrim,
+              ),
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: screenWidth * 0.04,
+                  right: screenWidth * 0.04,
+                  top: screenHeight * 0.01,
+                  bottom: screenHeight * 0.035,
+                ),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: <Widget>[
+                            Container(
+                              width: screenWidth * 0.13,
+                              height: screenHeight * 0.005,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(25),
+                                color: colorScheme.primary,
+                              ),
+                            ),
+                            SizedBox(height: screenHeight * 0.03),
+                            Text(
+                              'Make a Complaint',
+                              style: TextStyle(
+                                fontFamily: 'InterSemiBold',
+                                color: colorScheme.primary,
+                                fontSize: screenWidth * 0.05,
+                              ),
+                            ),
+                            SizedBox(height: screenHeight * 0.008),
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: screenWidth * 0.1,
+                              ),
+                              child: Text(
+                                'Please provide details about the issue. We will address it as soon as possible.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontFamily: 'InterRegular',
+                                  color: colorScheme.primary,
+                                  fontSize: screenWidth * 0.035,
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: screenHeight * 0.03),
+                            ComplaintForm(
+                              colorScheme: colorScheme,
+                              cubit: cubit,
+                              isLoading: isLoading,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    LinearProgressIndicator(
+                      color: colorScheme.primary,
+                      value: 0.66,
+                      backgroundColor: colorScheme.scrim,
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+        },
+      ),
+    );
+  }
+}

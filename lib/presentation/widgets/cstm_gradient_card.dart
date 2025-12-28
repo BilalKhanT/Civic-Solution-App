@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import '../../config/global/app_global.dart';
 
-class CurvedGradientCard extends StatefulWidget {
+class CustomGradientCard extends StatefulWidget {
   final double height;
   final BorderRadiusGeometry? borderRadius;
   final List<Color>? colors;
@@ -11,7 +11,7 @@ class CurvedGradientCard extends StatefulWidget {
   final Duration duration;
   final Widget? child;
 
-  const CurvedGradientCard({
+  const CustomGradientCard({
     super.key,
     required this.height,
     this.borderRadius,
@@ -22,25 +22,25 @@ class CurvedGradientCard extends StatefulWidget {
   });
 
   @override
-  State<CurvedGradientCard> createState() => _CurvedGradientCardState();
+  State<CustomGradientCard> createState() => _CustomGradientCardState();
 }
 
-class _CurvedGradientCardState extends State<CurvedGradientCard>
+class _CustomGradientCardState extends State<CustomGradientCard>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _animation;
+  late AnimationController controller;
+  late Animation<double> animation;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: widget.duration);
-    _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
-    _controller.repeat(reverse: true);
+    controller = AnimationController(vsync: this, duration: widget.duration);
+    animation = CurvedAnimation(parent: controller, curve: Curves.easeInOut);
+    controller.repeat(reverse: true);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    controller.dispose();
     super.dispose();
   }
 
@@ -56,13 +56,13 @@ class _CurvedGradientCardState extends State<CurvedGradientCard>
     ];
 
     return AnimatedBuilder(
-      animation: _animation,
+      animation: animation,
       builder: (context, _) {
         final colors = widget.colors ?? defaultColors;
         final blended = <Color>[
-          Color.lerp(colors[0], colors[1], _animation.value)!,
-          Color.lerp(colors[2], colors[3], _animation.value)!,
-          Color.lerp(colors[4], colors[5], _animation.value)!,
+          Color.lerp(colors[0], colors[1], animation.value)!,
+          Color.lerp(colors[2], colors[3], animation.value)!,
+          Color.lerp(colors[4], colors[5], animation.value)!,
         ];
 
         final borderRadius = widget.borderRadius ?? BorderRadius.circular(12.0);
@@ -85,7 +85,7 @@ class _CurvedGradientCardState extends State<CurvedGradientCard>
               children: [
                 Positioned.fill(
                   child: CustomPaint(
-                    painter: _BlobPainter(t: _animation.value),
+                    painter: BlobPainter(t: animation.value),
                   ),
                 ),
 
@@ -98,14 +98,14 @@ class _CurvedGradientCardState extends State<CurvedGradientCard>
   }
 }
 
-class _BlobPainter extends CustomPainter {
+class BlobPainter extends CustomPainter {
   final double t;
-  _BlobPainter({required this.t});
+  BlobPainter({required this.t});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final List<_BlobSpec> blobs = [
-      _BlobSpec(
+    final List<BlobSpec> blobs = [
+      BlobSpec(
         baseCenter: Offset(size.width * 0.25, size.height * 0.35),
         dx: 0.15,
         dy: -0.10,
@@ -116,7 +116,7 @@ class _BlobPainter extends CustomPainter {
         ],
         speed: 1.0,
       ),
-      _BlobSpec(
+      BlobSpec(
         baseCenter: Offset(size.width * 0.75, size.height * 0.75),
         dx: -0.12,
         dy: 0.08,
@@ -127,7 +127,7 @@ class _BlobPainter extends CustomPainter {
         ],
         speed: 0.8,
       ),
-      _BlobSpec(
+      BlobSpec(
         baseCenter: Offset(size.width * 0.70, size.height * 0.30),
         dx: 0.10,
         dy: -0.06,
@@ -160,19 +160,19 @@ class _BlobPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _BlobPainter oldDelegate) {
+  bool shouldRepaint(covariant BlobPainter oldDelegate) {
     return oldDelegate.t != t;
   }
 }
 
-class _BlobSpec {
+class BlobSpec {
   final Offset baseCenter;
   final double dx;
   final double dy;
   final double radius;
   final List<Color> colors;
   final double speed;
-  _BlobSpec({
+  BlobSpec({
     required this.baseCenter,
     required this.dx,
     required this.dy,
