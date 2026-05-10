@@ -1,3 +1,4 @@
+import 'package:civic_solution_mobile/config/utils/app_utils.dart';
 import 'package:civic_solution_mobile/logic/home/add_visitor_cubit.dart';
 import 'package:civic_solution_mobile/presentation/home/widgets/vehicle_chip.dart';
 import 'package:flutter/material.dart';
@@ -146,24 +147,52 @@ class VisitorForm extends StatelessWidget {
             labelText: 'When are they coming?',
           ),
           SizedBox(height: screenHeight * 0.01),
-          CustomTextField(
-            isDense: true,
-            hintText: 'Select a date',
-            focusNode: cubit.dateFocusNode,
-            obscureText: false,
-            controller: cubit.dateController,
-            editable: false,
-            prefixIcon: Padding(
-              padding: EdgeInsets.all(screenWidth * 0.025),
-              child: SvgPicture.asset('assets/svgs/calendar.svg'),
-            ),
-            validatorFunction: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Date is required';
+          GestureDetector(
+            onTap: () async {
+              final DateTime? pickedDate = await showDatePicker(
+                context: context,
+                initialDate: DateTime.now(),
+                firstDate: DateTime.now(),
+                lastDate: DateTime.now().add(const Duration(days: 365)),
+                builder: (context, child) {
+                  return Theme(
+                    data: Theme.of(context).copyWith(
+                      colorScheme: colorScheme.copyWith(
+                        primary: colorScheme.primary,
+                        onPrimary: colorScheme.scrim,
+                        surface: colorScheme.surface,
+                        onSurface: colorScheme.primary,
+                      ),
+                    ),
+                    child: child!,
+                  );
+                },
+              );
+              if (pickedDate != null) {
+                cubit.dateController.text = AppUtils.formatDateTime(pickedDate);
               }
-              return null;
             },
-            colorScheme: colorScheme,
+            child: AbsorbPointer(
+              child: CustomTextField(
+                isDense: true,
+                hintText: 'Select a date',
+                focusNode: cubit.dateFocusNode,
+                obscureText: false,
+                controller: cubit.dateController,
+                editable: false,
+                prefixIcon: Padding(
+                  padding: EdgeInsets.all(screenWidth * 0.025),
+                  child: SvgPicture.asset('assets/svgs/calendar.svg'),
+                ),
+                validatorFunction: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Date is required';
+                  }
+                  return null;
+                },
+                colorScheme: colorScheme,
+              ),
+            ),
           ),
           SizedBox(height: screenHeight * 0.05),
           CustomFlatButton(

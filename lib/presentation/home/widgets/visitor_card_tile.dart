@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../config/global/app_global.dart';
 import '../../../config/utils/app_colors.dart';
 
@@ -22,12 +21,17 @@ class VisitorCardTile extends StatelessWidget {
             fontSize: screenWidth * 0.035,
           ),
         ),
-        Text(
-          value,
-          style: TextStyle(
-            fontFamily: 'InterSemiBold',
-            color: colorScheme.primary,
-            fontSize: screenWidth * 0.035,
+        Flexible(
+          child: Text(
+            value,
+            style: TextStyle(
+              fontFamily: 'InterSemiBold',
+              color: colorScheme.primary,
+              fontSize: screenWidth * 0.035,
+            ),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+            textAlign: TextAlign.end,
           ),
         ),
       ],

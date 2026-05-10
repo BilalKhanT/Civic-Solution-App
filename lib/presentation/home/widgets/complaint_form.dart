@@ -39,7 +39,9 @@ class ComplaintForm extends StatelessWidget {
             focusNode: cubit.complaintSubjectFocusNode,
             obscureText: false,
             controller: cubit.complaintSubjectController,
-            editable: false,
+            editable: cubit.complaintSubjectController.text == ""
+                ? true
+                : false,
             prefixIcon: Padding(
               padding: EdgeInsets.all(screenWidth * 0.025),
               child: SvgPicture.asset('assets/svgs/person.svg'),

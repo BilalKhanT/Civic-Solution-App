@@ -41,7 +41,6 @@ class CustomAttachments extends StatelessWidget {
             final updatedImages = List<XFile>.from(cubit.attachments)
               ..add(cameraCubit.image!);
             cubit.updateAttachments(updatedImages);
-            // Clear the camera cubit image after adding to prevent reuse
             cameraCubit.clearCapturedImage();
           }
         }
@@ -60,7 +59,6 @@ class CustomAttachments extends StatelessWidget {
             SizedBox(height: screenHeight * 0.015),
             Row(
               children: [
-                // Add Photo Button with dashed border
                 if (cubit.attachments.length < maxAttachments)
                   GestureDetector(
                     onTap: () => _navigateToCamera(context),
@@ -98,7 +96,6 @@ class CustomAttachments extends StatelessWidget {
                       ),
                     ),
                   ),
-                // Image Thumbnails
                 ...cubit.attachments.asMap().entries.map((entry) {
                   final index = entry.key;
                   final image = entry.value;

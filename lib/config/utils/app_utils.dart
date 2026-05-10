@@ -90,10 +90,13 @@ abstract class AppUtils {
   }
 
   static String getCurrentDate() {
-    final now = DateTime.now();
-    final day = now.day;
-    final month = DateFormat('MMMM').format(now);
-    final year = now.year;
+    return formatDateTime(DateTime.now());
+  }
+
+  static String formatDateTime(DateTime date) {
+    final day = date.day;
+    final month = DateFormat('MMMM').format(date);
+    final year = date.year;
 
     String getDaySuffix(int day) {
       if (day >= 11 && day <= 13) {

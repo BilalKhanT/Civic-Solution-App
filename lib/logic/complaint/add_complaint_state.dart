@@ -1,4 +1,4 @@
-import 'package:civic_solution_mobile/data/models/ui/visitor_ui_model.dart';
+import 'package:civic_solution_mobile/data/models/ui/complaint_ui_model.dart';
 import 'package:equatable/equatable.dart';
 
 abstract class AddComplaintState extends Equatable {
@@ -15,14 +15,12 @@ class AddComplaintLoading extends AddComplaintState {}
 class AddComplaintForm extends AddComplaintState {}
 
 class AddComplaintSuccess extends AddComplaintState {
-  final String title;
-  final String msg;
-  final VisitorUiModel visitor;
+  final ComplaintUiModel complaint;
 
-  const AddComplaintSuccess(this.title, this.msg, this.visitor);
+  const AddComplaintSuccess(this.complaint);
 
   @override
-  List<Object?> get props => [title, msg, visitor];
+  List<Object?> get props => [complaint];
 }
 
 class AddComplaintError extends AddComplaintState {
